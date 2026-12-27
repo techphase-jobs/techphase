@@ -25,12 +25,36 @@ label{display:block;font-size:.74rem;font-weight:600;color:var(--navy);margin:12
 :focus-visible{outline:3px solid var(--orange);outline-offset:2px;border-radius:4px}
 
 /* ---------- LOGIN ---------- */
-.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;
-  background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%)}
-.login-card{background:#fff;border-radius:16px;padding:38px;width:100%;max-width:400px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
-.login-logo{font-size:1.35rem;font-weight:800;color:var(--navy);margin-bottom:4px}
-.login-logo span{color:var(--orange)}
-.login-sub{font-size:.82rem;color:var(--mut);margin-bottom:22px}
+.login-wrap{min-height:100vh;display:grid;grid-template-columns:7fr 3fr;background:#fff}
+.login-hero{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:40px 24px;color:#fff;background:linear-gradient(160deg,#061628 0%,var(--navy) 45%,#14477f 100%)}
+.login-hero::before,.login-hero::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.05)}
+.login-hero::before{width:420px;height:420px;top:-160px;right:-110px}
+.login-hero::after{width:320px;height:320px;bottom:-120px;left:-90px}
+.ring{display:flex;align-items:center;justify-content:center;border-radius:50%;background:#fff}
+.ring-lg{width:220px;height:220px;border:10px solid rgba(255,255,255,.18);background-clip:padding-box;margin-bottom:34px}
+.ring-lg svg{width:128px;height:128px}
+.ring-sm{width:80px;height:80px;margin:0 auto 26px;border:1px solid var(--line);box-shadow:0 6px 20px rgba(10,37,64,.1)}
+.ring-sm svg{width:48px;height:48px}
+.hero-name{font-size:2.4rem;font-weight:700}
+.hero-name span{color:var(--orange)}
+.hero-sub{margin-top:12px;font-size:.92rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.65);max-width:340px}
+.hero-pill{margin-top:30px;padding:8px 20px;border-radius:100px;font-size:.8rem;font-weight:600;color:var(--orange-l);
+  background:rgba(255,140,0,.12);border:1px solid rgba(255,140,0,.35)}
+.login-side{display:flex;align-items:center;justify-content:center;padding:40px 32px}
+.login-box{width:100%;max-width:450px}
+.eyebrow{text-align:center;font-size:.76rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#14477f}
+.login-box h1{text-align:center;font-size:1.65rem;color:var(--navy);margin:8px 0 28px}
+.login-box label{font-size:.86rem;text-transform:none;letter-spacing:0;margin:18px 0 8px}
+.login-box input{padding:15px 20px;border-radius:12px;font-size:.95rem}
+.login-box input:focus{border-color:var(--navy)}
+.login-box .btn-navy{margin-top:30px;padding:17px;border-radius:12px;font-size:1rem}
+.back-link{display:block;text-align:center;margin-top:30px;font-size:.88rem;color:#14477f;text-decoration:none}
+.back-link:hover{color:var(--orange)}
+@media (max-width:900px){
+  .login-wrap{grid-template-columns:1fr}
+  .login-hero{display:none}
+}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border:0;border-radius:10px;
   font-weight:600;font-size:.9rem;transition:transform .15s var(--ease),box-shadow .2s var(--ease)}
 .btn:active{transform:scale(.97)}
@@ -105,13 +129,25 @@ label{display:block;font-size:.74rem;font-weight:600;color:var(--navy);margin:12
 
 <!-- ================= LOGIN ================= -->
 <div class="login-wrap" id="loginView">
-  <div class="login-card">
-    <div class="login-logo">TechPhase<span>Solutions</span></div>
-    <p class="login-sub">Website Admin — sign in to manage site content</p>
-    <label for="pw">Admin Password</label>
-    <input type="password" id="pw" autocomplete="current-password" placeholder="••••••••••••">
-    <button class="btn btn-navy" id="loginBtn">Sign In</button>
-    <p class="err" id="loginErr">Incorrect password. Please try again.</p>
+  <div class="login-hero">
+    <div class="ring ring-lg"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0a2540"/><path d="M14 20h36v8H37v24h-10V28H14z" fill="#ff8c00"/></svg></div>
+    <div class="hero-name">TechPhase<span>Solutions</span></div>
+    <p class="hero-sub">Your one-stop IT solutions provider</p>
+    <div class="hero-pill">&bull; Admin Portal</div>
+  </div>
+  <div class="login-side">
+    <div class="login-box">
+      <div class="ring ring-sm"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0a2540"/><path d="M14 20h36v8H37v24h-10V28H14z" fill="#ff8c00"/></svg></div>
+      <p class="eyebrow">Content Management</p>
+      <h1>Sign in to continue</h1>
+      <label for="un">Username</label>
+      <input type="text" id="un" autocomplete="username" autocapitalize="none" spellcheck="false">
+      <label for="pw">Password</label>
+      <input type="password" id="pw" autocomplete="current-password">
+      <button class="btn btn-navy" id="loginBtn">Sign In &rarr;</button>
+      <p class="err" id="loginErr" role="alert">Incorrect username or password.</p>
+      <a class="back-link" href="/">&larr; Back to website</a>
+    </div>
   </div>
 </div>
 
@@ -354,13 +390,13 @@ function setPath(obj, path, val){
 async function login(){
   $('loginErr').style.display='none';
   const res = await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({password:$('pw').value})}).catch(()=>null);
+    body:JSON.stringify({username:$('un').value,password:$('pw').value})}).catch(()=>null);
   const j = await res?.json().catch(()=>null);
   if (j?.success){ TOKEN=j.token; sessionStorage.setItem('tp_token',TOKEN); enterApp(); }
-  else $('loginErr').style.display='block';
+  else { $('loginErr').textContent = j?.message === 'Server not configured' ? j.message : 'Incorrect username or password.'; $('loginErr').style.display='block'; }
 }
 $('loginBtn').addEventListener('click', login);
-$('pw').addEventListener('keydown', e=>{ if(e.key==='Enter') login(); });
+['un','pw'].forEach(id=>$(id).addEventListener('keydown', e=>{ if(e.key==='Enter') login(); }));
 $('logoutBtn').addEventListener('click', ()=>{ sessionStorage.removeItem('tp_token'); location.reload(); });
 
 async function enterApp(){
